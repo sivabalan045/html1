@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Movie Booking</title>
+</head>
+<body>
+
+  <h1>Movie Booking</h1>
+
+  <form action="t1.html">
+    <label>
+      Movie:
+      <select id="movie" required>
+        <option value="" disabled selected>Select a movie</option>
+        <option value="300" data-title="Avengers: Endgame">Avengers: Endgame (₹300)</option>
+        <option value="250" data-title="Inception">Inception (₹250)</option>
+        <option value="200" data-title="The Lion King">The Lion King (₹200)</option>
+      </select>
+    </label>
+    <br><br>
+
+    <label>
+      Showtime:
+      <select id="showtime" required>
+        <option value="" disabled selected>Select a time</option>
+        <option value="10:00 AM">10:00 AM</option>
+        <option value="2:00 PM">2:00 PM</option>
+        <option value="6:00 PM">6:00 PM</option>
+        <option value="9:00 PM">9:00 PM</option>
+      </select>
+    </label>
+    <br><br>
+
+    <label>
+      Tickets:
+      <input type="number" id="tickets" min="1" max="10" value="1" required />
+    </label>
+    <br><br>
+
+    <p>Total: ₹<span id="total">0.00</span></p>
+
+    <button type="submit">Book Now</button>
+  </form>
+
+  <script>
+    const movieSelect = document.getElementById('movie');
+    const ticketsInput = document.getElementById('tickets');
+    const totalDisplay = document.getElementById('total');
+    const form = document.getElementById('booking-form');
+
+    function updateTotal() {
+      const price = parseFloat(movieSelect.value) || 0;
+      const qty = parseInt(ticketsInput.value) || 0;
+      totalDisplay.textContent = (price * qty).toFixed(2);
+    }
+
+    movieSelect.addEventListener('change', updateTotal);
+    ticketsInput.addEventListener('input', updateTotal);
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const movieTitle = movieSelect.options[movieSelect.selectedIndex].dataset.title;
+      const showtime = document.getElementById('showtime').value;
+      const tickets = ticketsInput.value;
+      const total = totalDisplay.textContent;
+
+      if (!showtime) {
+        alert('Please select a showtime.');
+        return;
+      }
+
+      alert(`Booking Confirmed!\nMovie: ${movieTitle}\nShowtime: ${showtime}\nTickets: ${tickets}\nTotal: ₹${total}`);
+      form.reset();
+      totalDisplay.textContent = '0.00';
+    });
+
+    updateTotal();
+  </script>
+
+</body>
+</html>
